@@ -6,9 +6,9 @@ This document outlines the design of adding support for accessing sessions by na
 https://issues.cloudera.org/browse/LIVY-41
 
 # Accessing sessions by name
-the rest path to an interactive session is `/sessions/{sessionId}`, and to a batch session is `/batches/{sessionId}`. Livy-41 proposes to provide ``/sessions/{sessionName}` and `/batches/{sessionName}` as alternative ways to access sessions.
+the rest path to an interactive session is `/sessions/{sessionId}`, and to a batch session is `/batches/{sessionId}`. Livy-41 proposes to provide `/sessions/{sessionName}` and `/batches/{sessionName}` as alternative ways to access sessions.
 
-Livy-41 would not disturb any of the existing REST endpoints, meaning Livy users can access Livy the same way they did before Livy-41. It only adds a new feature that will remains transparent to the users unless they decide to use it. So the disruption in the scrips/apps/programs that build on top of Livy should be zero or minimal.
+Livy-41 would not disturb any of the existing REST endpoints, meaning Livy users can access Livy the same way they did before Livy-41. It only adds a new feature that will remain transparent to the users unless they decide to use it. So the disruption in the scrips/apps/programs that build on top of Livy should be zero or minimal.
 
 Users will specify `sessionName` when they create a new session. If the session name is not a valid name, the request to create the session will be rejected, otherwise, the request will be accepted.
 
